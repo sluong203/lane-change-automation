@@ -48,8 +48,8 @@ public class SimulatorCar {
     }
 
     public void changeLanes() {
-        double horizontalVelocity = (200.0 / 20.0) / 6;
-        velocity.setX(horizontalVelocity);
+        double horizontalVelocity = (200.0 / 6.0);
+        velocity.setX(1000);
     }
 
     public String toString() {

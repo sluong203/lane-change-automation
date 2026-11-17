@@ -45,11 +45,18 @@ public class Simulator extends PApplet{
             drawLanes();
             time++;
 
+            double realTime = (time / 60.0);
+
             for(SimulatorCar car : simulatorCars) {
-                double realTime = (time / 60.0) * timeScale;if(car.equals(simulatorCars.get(0)) && realTime == scenarios.get(scenarioIndex).getTimeNeeded()) {
+                if(car.equals(simulatorCars.get(0)) && Math.round(realTime * 10.0) / 10.0 == Math.round(10.0 * (scenarios.get(scenarioIndex).getTimeNeeded())) / 10.0) { //rounds timeNeeded and realTime to nearest integer
                     car.changeLanes();
                 }
-                car.update(realTime);
+
+                if(car.equals(simulatorCars.get(0)) && realTime >= (scenarios.get(scenarioIndex).getTimeNeeded()) && car.getPosition().getX() >= 500) {
+                    car.getVelocity().setX(0);
+                }
+
+                car.update(realTime * timeScale);
                 drawCars();
             }
             displayStats();
