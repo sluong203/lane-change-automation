@@ -48,7 +48,7 @@ public class Simulator extends PApplet{
             double realTime = (time / 60.0);
 
             for(SimulatorCar car : simulatorCars) {
-                if(car.equals(simulatorCars.get(0)) && Math.round(realTime * 10.0) / 10.0 == Math.round(10.0 * (scenarios.get(scenarioIndex).getTimeNeeded())) / 10.0) { //rounds timeNeeded and realTime to nearest integer
+                if(car.equals(simulatorCars.get(0)) && Math.round(realTime * 100.0) / 100.0 == Math.round(100.0 * (scenarios.get(scenarioIndex).getTimeNeeded())) / 100.0) { //rounds timeNeeded and realTime to nearest integer
                     car.changeLanes();
                 }
 

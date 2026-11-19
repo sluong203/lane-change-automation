@@ -43,6 +43,7 @@ public class ScenarioBuilder {
 
         return scenarios;
     }
+
     private static double quadForm(double a, double b, double c){
         double solutionOne = (-b + Math.sqrt(Math.pow(b, 2) - 4 * a * c)) / (2 * a);
         double solutionTwo = (-b - Math.sqrt(Math.pow(b, 2) - 4 * a * c)) / (2 * a);

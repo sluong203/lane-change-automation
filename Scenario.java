@@ -7,6 +7,7 @@ public class Scenario {
     private int targetLaneNumCars;
     private double timeNeeded;
     private double accelerationNeeded;
+    private double displayTime;
 
     public Scenario(ArrayList<Car> cars) {
         this.cars = cars;
