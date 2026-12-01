@@ -10,6 +10,9 @@ public class Simulator extends PApplet{
     private ArrayList<SimulatorCar> simulatorCars;
     private ArrayList<Scenario> scenarios;
     private FactorSet factorsNeeded;
+    private ArrayList<ScenarioResult> simulationResults;
+    private boolean laneChangeOccurred;
+    private boolean collisionOccurred;
 
     public static void main(String[] args){
         PApplet.main("Simulator");
@@ -32,13 +35,18 @@ public class Simulator extends PApplet{
 
     public void draw() {
         if(simulatorCars.get(simulatorCars.size() - 1).getPosition().getY() > 1000 ) {
-            background(255);
+            if(scenarioIndex == 20) {
+                displayResults();
+            } else {
+                ScenarioResult scenarioResult = new ScenarioResult(scenarioIndex, scenarios.get(scenarioIndex), laneChangOccurred);
+                background(255);
 
-            drawLanes();
-            time = 0;
-            scenarioIndex++;
-            simulatorCars = scenarios.get(scenarioIndex).getSimulatorCars();
-            drawCars();
+                drawLanes();
+                time = 0;
+                scenarioIndex++;
+                simulatorCars = scenarios.get(scenarioIndex).getSimulatorCars();
+                drawCars();
+            }
         } else {
             background(255);
 
@@ -105,6 +113,9 @@ public class Simulator extends PApplet{
         }
     }
 
+    public void displayResults() {
+        //use simulationResults list to display full results of simulation!
+    }
 }
 
 

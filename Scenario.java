@@ -2,8 +2,6 @@ import java.util.ArrayList;
 
 public class Scenario {
     private ArrayList<Car> cars; // first car is the one that is changing lane, must have at least 1 car, second car should be PC
-    private int accelerationSignPC; // 1 for positive, -1 for negative, 0 for 0
-    private int accelerationSignFC;
     private int targetLaneNumCars;
     private double timeNeeded;
     private double accelerationNeeded;
@@ -12,18 +10,6 @@ public class Scenario {
     public Scenario(ArrayList<Car> cars) {
         this.cars = cars;
         targetLaneNumCars = cars.size() - 1;
-
-        if(cars.get(1).getAcceleration() == 0) {
-            accelerationSignPC = 0;
-        } else {
-            accelerationSignPC = (int) (cars.get(1).getAcceleration() / Math.abs(cars.get(1).getAcceleration()));
-        }
-
-        if(cars.get(1).getAcceleration() == 0) {
-            accelerationSignFC = 0;
-        } else {
-            accelerationSignFC = (int) (cars.get(1).getAcceleration() / Math.abs(cars.get(1).getAcceleration()));
-        }
 
         LaneChange laneChange = new LaneChange(cars.get(0).getVelocity(), cars.get(0).getLength());
 
@@ -69,4 +55,6 @@ public class Scenario {
     public double getTimeNeeded() {
         return timeNeeded;
     }
+
+
 }
