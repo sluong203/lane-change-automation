@@ -1,9 +1,8 @@
 import java.util.ArrayList;
 
 public class ScenarioBuilder {
-    public static ArrayList<Scenario> buildScenarios() {
+    public static ArrayList<Scenario> buildScenarios(int numScenarios) {
         ArrayList<Scenario> scenarios = new ArrayList<Scenario>();
-        int numScenarios = 20;
 
         while (scenarios.size() < numScenarios) {
             int numCars = (int) (Math.random() * 2);

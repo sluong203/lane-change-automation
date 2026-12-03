@@ -4,13 +4,14 @@ public class Simulator extends PApplet{
     private int canvasWidth = 800;
     private int canvasHeight = 1000;
     private int numCars = 3;
-    double timeScale = 0.005;
+    double timeScale = 0.03;
     double time = 0;
     int scenarioIndex = 0;
+    int numScenarios = 20;
     private ArrayList<SimulatorCar> simulatorCars;
     private ArrayList<Scenario> scenarios;
     private FactorSet factorsNeeded;
-    private ArrayList<ScenarioResult> simulationResults;
+    private ArrayList<ScenarioResult> simulationResults = new ArrayList<ScenarioResult>();
     private boolean laneChangeOccurred;
     private boolean collisionOccurred;
 
@@ -25,7 +26,7 @@ public class Simulator extends PApplet{
     public void setup() {
         drawLanes();
 
-        scenarios = ScenarioBuilder.buildScenarios();
+        scenarios = ScenarioBuilder.buildScenarios(numScenarios);
 
         scenarioIndex = 0;
         simulatorCars = scenarios.get(scenarioIndex).getSimulatorCars();
@@ -35,15 +36,17 @@ public class Simulator extends PApplet{
 
     public void draw() {
         if(simulatorCars.get(simulatorCars.size() - 1).getPosition().getY() > 1000 ) {
-            if(scenarioIndex == 20) {
+            ScenarioResult scenarioResult = new ScenarioResult(scenarioIndex, scenarios.get(scenarioIndex), laneChangeOccurred, collisionOccurred);
+            simulationResults.add(scenarioResult);
+            scenarioIndex++;
+            if(scenarioIndex >= 20) {
                 displayResults();
             } else {
-                ScenarioResult scenarioResult = new ScenarioResult(scenarioIndex, scenarios.get(scenarioIndex), laneChangOccurred);
                 background(255);
-
                 drawLanes();
                 time = 0;
-                scenarioIndex++;
+                laneChangeOccurred = false;
+                collisionOccurred = false;
                 simulatorCars = scenarios.get(scenarioIndex).getSimulatorCars();
                 drawCars();
             }
@@ -58,10 +61,24 @@ public class Simulator extends PApplet{
             for(SimulatorCar car : simulatorCars) {
                 if(car.equals(simulatorCars.get(0)) && Math.round(realTime * 100.0) / 100.0 == Math.round(100.0 * (scenarios.get(scenarioIndex).getTimeNeeded())) / 100.0) { //rounds timeNeeded and realTime to nearest integer
                     car.changeLanes();
+                    laneChangeOccurred = true;
                 }
 
                 if(car.equals(simulatorCars.get(0)) && realTime >= (scenarios.get(scenarioIndex).getTimeNeeded()) && car.getPosition().getX() >= 500) {
                     car.getVelocity().setX(0);
+                    car.getAcceleration().setY(0);
+
+                    double attemptingCarBackPosition = simulatorCars.get(0).getPosition().getY();
+                    double attemptingCarFrontPosition = attemptingCarBackPosition + 20;
+
+                    for(int i = 1; i < simulatorCars.size(); i++) {
+                        double otherCarBackPosition = simulatorCars.get(i).getPosition().getY();
+                        double otherCarFrontPosition = otherCarBackPosition + 20;
+                        if((attemptingCarBackPosition >= otherCarBackPosition && attemptingCarBackPosition <= otherCarFrontPosition)
+                                || (attemptingCarFrontPosition >= otherCarBackPosition && attemptingCarFrontPosition <= otherCarFrontPosition)) {
+                            collisionOccurred = true;
+                        }
+                    }
                 }
 
                 car.update(realTime * timeScale);
@@ -114,7 +131,37 @@ public class Simulator extends PApplet{
     }
 
     public void displayResults() {
-        //use simulationResults list to display full results of simulation!
+        background(255);
+        textSize(20);
+        fill(0, 0, 0);
+        int y = 30;
+        int x = 10;
+        for (int i = 0; i < simulationResults.size(); i++) {
+            if(y >= 980) {
+                x += 300;
+                y = 30;
+            }
+            text("Scenario " + (i + 1) + ": ", x, y);
+
+            y += 20;
+            if(simulationResults.get(i).didLaneChangeOccurred()) {
+                fill(23, 191, 73);
+            } else {
+                fill(194, 35, 51);
+            }
+            text("Lane change occurred: " + simulationResults.get(i).didLaneChangeOccurred(), x + 10, y);
+
+            y += 20;
+            if(simulationResults.get(i).didCollisionOccur()) {
+                fill(194, 35, 51);
+            } else {
+                fill(23, 191, 73);
+            }
+            text("Collision occurred: " + simulationResults.get(i).didCollisionOccur(), x + 10, y);
+
+            fill(0, 0, 0);
+            y += 40;
+        }
     }
 }
 
