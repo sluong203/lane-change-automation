@@ -1,10 +1,11 @@
 import processing.core.PApplet;
 import java.util.ArrayList;
+import javax.swing.JButton;
 public class Simulator extends PApplet{
     private int canvasWidth = 800;
     private int canvasHeight = 1000;
     private int numCars = 3;
-    double timeScale = 0.03;
+    double timeScale = 0.3;
     double time = 0;
     int scenarioIndex = 0;
     int numScenarios = 20;
@@ -14,6 +15,7 @@ public class Simulator extends PApplet{
     private ArrayList<ScenarioResult> simulationResults = new ArrayList<ScenarioResult>();
     private boolean laneChangeOccurred;
     private boolean collisionOccurred;
+    private boolean displayingResults = false;
 
     public static void main(String[] args){
         PApplet.main("Simulator");
@@ -35,11 +37,13 @@ public class Simulator extends PApplet{
     }
 
     public void draw() {
-        if(simulatorCars.get(simulatorCars.size() - 1).getPosition().getY() > 1000 ) {
+        if (scenarioIndex >= numScenarios) {
+            displayResults();
+        } else if(simulatorCars.get(simulatorCars.size() - 1).getPosition().getY() > 1000 ) {
             ScenarioResult scenarioResult = new ScenarioResult(scenarioIndex, scenarios.get(scenarioIndex), laneChangeOccurred, collisionOccurred);
             simulationResults.add(scenarioResult);
             scenarioIndex++;
-            if(scenarioIndex >= 20) {
+            if(scenarioIndex >= 19) {
                 displayResults();
             } else {
                 background(255);
@@ -107,6 +111,8 @@ public class Simulator extends PApplet{
         textSize(20);
         fill(0, 0, 0);
         int y = 30;
+        text("Scenario: " + (scenarioIndex + 1) + "/" + numScenarios, 10, y);
+        y += 40;
         text("Time: " + time, 10, y);
         for(int i = 0; i < simulatorCars.size(); i++) {
             y += 40;
@@ -131,16 +137,24 @@ public class Simulator extends PApplet{
     }
 
     public void displayResults() {
+        displayingResults = true;
+
         background(255);
         textSize(20);
         fill(0, 0, 0);
         int y = 30;
         int x = 10;
+
         for (int i = 0; i < simulationResults.size(); i++) {
             if(y >= 980) {
                 x += 300;
                 y = 30;
             }
+
+            noFill();
+            rect(x- 5, y - 20, 275, 75);
+
+            fill(0, 0, 0);
             text("Scenario " + (i + 1) + ": ", x, y);
 
             y += 20;
@@ -163,6 +177,27 @@ public class Simulator extends PApplet{
             y += 40;
         }
     }
+
+    public void mousePressed() {
+        if (displayingResults) {
+            displayingResults = false;
+            if(mouseX >= 10 && mouseX <= 280) {
+                if(mouseY >= 10) {
+                    scenarioIndex = (mouseY) / 115;
+//                    displayScenario(scenarioIndex);
+                }
+            } else if (mouseX >= 300 && mouseX <= 575) {
+                if(mouseY >= 10) {
+                    scenarioIndex = (mouseY) / 115;
+//                    displayScenario(scenarioIndex);
+                }
+            }
+        }
+    }
+
+//    public void displayScenario(int scenarioIndex) {
+//        Scenario scenario = scenarios.get(scenarioIndex);
+//    }
 }
 
 
