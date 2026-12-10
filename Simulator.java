@@ -16,6 +16,7 @@ public class Simulator extends PApplet{
     private boolean laneChangeOccurred;
     private boolean collisionOccurred;
     private boolean displayingResults = false;
+    private int selectedScenario = -1;
 
     public static void main(String[] args){
         PApplet.main("Simulator");
@@ -39,20 +40,32 @@ public class Simulator extends PApplet{
     public void draw() {
         if (scenarioIndex >= numScenarios) {
             displayResults();
+//        } else if (displayingResults && selectedScenario == scenarioIndex) {
+//            background(255);
+//            drawLanes();
+//            time = 0;
+//            laneChangeOccurred = false;
+//            collisionOccurred = false;
+//            simulatorCars = scenarios.get(scenarioIndex).getSimulatorCars();
+//            drawCars();
         } else if(simulatorCars.get(simulatorCars.size() - 1).getPosition().getY() > 1000 ) {
-            ScenarioResult scenarioResult = new ScenarioResult(scenarioIndex, scenarios.get(scenarioIndex), laneChangeOccurred, collisionOccurred);
-            simulationResults.add(scenarioResult);
-            scenarioIndex++;
-            if(scenarioIndex >= 19) {
-                displayResults();
+            if(displayingResults && selectedScenario != scenarioIndex) {
+                scenarioIndex = 30;
             } else {
-                background(255);
-                drawLanes();
-                time = 0;
-                laneChangeOccurred = false;
-                collisionOccurred = false;
-                simulatorCars = scenarios.get(scenarioIndex).getSimulatorCars();
-                drawCars();
+                ScenarioResult scenarioResult = new ScenarioResult(scenarioIndex, scenarios.get(scenarioIndex), laneChangeOccurred, collisionOccurred);
+                simulationResults.add(scenarioResult);
+                scenarioIndex++;
+                if (scenarioIndex > numScenarios - 1) {
+                    displayResults();
+                } else {
+                    background(255);
+                    drawLanes();
+                    time = 0;
+                    laneChangeOccurred = false;
+                    collisionOccurred = false;
+                    simulatorCars = scenarios.get(scenarioIndex).getSimulatorCars();
+                    drawCars();
+                }
             }
         } else {
             background(255);
@@ -180,15 +193,16 @@ public class Simulator extends PApplet{
 
     public void mousePressed() {
         if (displayingResults) {
-            displayingResults = false;
             if(mouseX >= 10 && mouseX <= 280) {
                 if(mouseY >= 10) {
                     scenarioIndex = (mouseY) / 115;
+                    selectedScenario = scenarioIndex;
 //                    displayScenario(scenarioIndex);
                 }
             } else if (mouseX >= 300 && mouseX <= 575) {
-                if(mouseY >= 10) {
-                    scenarioIndex = (mouseY) / 115;
+                if(10 <= mouseY && mouseY <= 980) {
+                    scenarioIndex = 10 + ((mouseY) / 115);
+                    selectedScenario = scenarioIndex;
 //                    displayScenario(scenarioIndex);
                 }
             }
