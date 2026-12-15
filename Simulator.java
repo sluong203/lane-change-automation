@@ -5,7 +5,7 @@ public class Simulator extends PApplet{
     private int canvasWidth = 800;
     private int canvasHeight = 1000;
     private int numCars = 3;
-    double timeScale = 0.3;
+    double timeScale = .1;
     double time = 0;
     int scenarioIndex = 0;
     int numScenarios = 20;
@@ -40,20 +40,14 @@ public class Simulator extends PApplet{
     public void draw() {
         if (scenarioIndex >= numScenarios) {
             displayResults();
-//        } else if (displayingResults && selectedScenario == scenarioIndex) {
-//            background(255);
-//            drawLanes();
-//            time = 0;
-//            laneChangeOccurred = false;
-//            collisionOccurred = false;
-//            simulatorCars = scenarios.get(scenarioIndex).getSimulatorCars();
-//            drawCars();
         } else if(simulatorCars.get(simulatorCars.size() - 1).getPosition().getY() > 1000 ) {
             if(displayingResults && selectedScenario != scenarioIndex) {
                 scenarioIndex = 30;
             } else {
-                ScenarioResult scenarioResult = new ScenarioResult(scenarioIndex, scenarios.get(scenarioIndex), laneChangeOccurred, collisionOccurred);
-                simulationResults.add(scenarioResult);
+                if(!displayingResults) {
+                    ScenarioResult scenarioResult = new ScenarioResult(scenarioIndex, scenarios.get(scenarioIndex), laneChangeOccurred, collisionOccurred);
+                    simulationResults.add(scenarioResult);
+                }
                 scenarioIndex++;
                 if (scenarioIndex > numScenarios - 1) {
                     displayResults();
@@ -73,24 +67,26 @@ public class Simulator extends PApplet{
             drawLanes();
             time++;
 
-            double realTime = (time / 60.0);
+            double realTime = (time / 60.0); // the frame rate on PApplet is 60 fps; in the simulator world, we count each frame as one second
 
             for(SimulatorCar car : simulatorCars) {
-                if(car.equals(simulatorCars.get(0)) && Math.round(realTime * 100.0) / 100.0 == Math.round(100.0 * (scenarios.get(scenarioIndex).getTimeNeeded())) / 100.0) { //rounds timeNeeded and realTime to nearest integer
+                int roundedTimeNeeded = (int) scenarios.get(scenarioIndex).getTimeNeeded();
+
+                if(car.equals(simulatorCars.get(0)) && time== roundedTimeNeeded) { //rounds timeNeeded to nearest integer
                     car.changeLanes();
                     laneChangeOccurred = true;
                 }
 
-                if(car.equals(simulatorCars.get(0)) && realTime >= (scenarios.get(scenarioIndex).getTimeNeeded()) && car.getPosition().getX() >= 500) {
+                if(car.equals(simulatorCars.get(0)) && time >= (scenarios.get(scenarioIndex).getTimeNeeded()) && car.getPosition().getX() >= 500) {
                     car.getVelocity().setX(0);
                     car.getAcceleration().setY(0);
 
                     double attemptingCarBackPosition = simulatorCars.get(0).getPosition().getY();
-                    double attemptingCarFrontPosition = attemptingCarBackPosition + 20;
+                    double attemptingCarFrontPosition = attemptingCarBackPosition + 50;
 
                     for(int i = 1; i < simulatorCars.size(); i++) {
                         double otherCarBackPosition = simulatorCars.get(i).getPosition().getY();
-                        double otherCarFrontPosition = otherCarBackPosition + 20;
+                        double otherCarFrontPosition = otherCarBackPosition + 50;
                         if((attemptingCarBackPosition >= otherCarBackPosition && attemptingCarBackPosition <= otherCarFrontPosition)
                                 || (attemptingCarFrontPosition >= otherCarBackPosition && attemptingCarFrontPosition <= otherCarFrontPosition)) {
                             collisionOccurred = true;
@@ -151,6 +147,7 @@ public class Simulator extends PApplet{
 
     public void displayResults() {
         displayingResults = true;
+        timeScale = .01;
 
         background(255);
         textSize(20);
@@ -195,13 +192,13 @@ public class Simulator extends PApplet{
         if (displayingResults) {
             if(mouseX >= 10 && mouseX <= 280) {
                 if(mouseY >= 10) {
-                    scenarioIndex = (mouseY) / 115;
+                    scenarioIndex = ((mouseY - 10) / 80) - 1;
                     selectedScenario = scenarioIndex;
 //                    displayScenario(scenarioIndex);
                 }
             } else if (mouseX >= 300 && mouseX <= 575) {
                 if(10 <= mouseY && mouseY <= 980) {
-                    scenarioIndex = 10 + ((mouseY) / 115);
+                    scenarioIndex = (12 + ((mouseY - 10) / 80)) - 1;
                     selectedScenario = scenarioIndex;
 //                    displayScenario(scenarioIndex);
                 }

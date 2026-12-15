@@ -11,18 +11,18 @@ public class ScenarioBuilder {
             cars.add(attemptingCar);
 
             if(numCars == 1) {
-                Car newCar = new Car((int) (Math.random() * 8) - 8, (int) (Math.random() * 36) + 25, (int) (Math.random() * 5) - 5, 5);
+                Car newCar = new Car((int) (Math.random() * 8) - 8, (int) (Math.random() * 36) + 25, (int) (Math.random() * (5 - -5 + 1)) + -5, 5);
                 cars.add(newCar);
                 scenarios.add(new Scenario(cars));
             } else {
                 int precedingCarDistance = (int) (Math.random() * 8) + 1;
                 int precedingCarVelocity = (int) (Math.random() * 36) + 25;
-                int precedingCarAcceleration = (int) (Math.random() * 5) - 5;
+                int precedingCarAcceleration = (int) (Math.random() * (5 - -5 + 1)) + -5;
                 Car precedingCar = new Car(precedingCarDistance, precedingCarVelocity, precedingCarAcceleration, 5);
 
                 int followingCarDistance = (int) (Math.random() * 8) + 1;
                 int followingCarVelocity = (int) (Math.random() * 36) + 25;
-                int followingCarAcceleration = (int) (Math.random() * 5) - 5;
+                int followingCarAcceleration = (int) (Math.random() * (5 - -5 + 1)) + -5;
                 Car followingCar = new Car(-followingCarDistance, followingCarVelocity, followingCarAcceleration, 5);
 
                 double displayTime = quadForm(.5 * followingCar.getAcceleration(), followingCar.getVelocity(), -50);
