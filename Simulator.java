@@ -82,13 +82,12 @@ public class Simulator extends PApplet{
                     car.getAcceleration().setY(0);
 
                     double attemptingCarBackPosition = simulatorCars.get(0).getPosition().getY();
-                    double attemptingCarFrontPosition = attemptingCarBackPosition + 50;
+                    double attemptingCarFrontPosition = attemptingCarBackPosition + 100;
 
                     for(int i = 1; i < simulatorCars.size(); i++) {
                         double otherCarBackPosition = simulatorCars.get(i).getPosition().getY();
-                        double otherCarFrontPosition = otherCarBackPosition + 50;
-                        if((attemptingCarBackPosition >= otherCarBackPosition && attemptingCarBackPosition <= otherCarFrontPosition)
-                                || (attemptingCarFrontPosition >= otherCarBackPosition && attemptingCarFrontPosition <= otherCarFrontPosition)) {
+                        double otherCarFrontPosition = otherCarBackPosition + 100;
+                        if((attemptingCarBackPosition <= otherCarBackPosition && otherCarBackPosition <= attemptingCarFrontPosition) || (attemptingCarBackPosition <= otherCarFrontPosition && otherCarFrontPosition <= attemptingCarFrontPosition)) {
                             collisionOccurred = true;
                         }
                     }

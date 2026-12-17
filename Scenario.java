@@ -34,7 +34,7 @@ public class Scenario {
         ArrayList<SimulatorCar> simulatorCars = new ArrayList<SimulatorCar>();
         Vector2D positionAC = new Vector2D(300, 0);
         Vector2D velocityAC = new Vector2D(0, cars.get(0).getVelocity() * 20);
-        Vector2D accelerationAC = new Vector2D(0, accelerationNeeded);
+        Vector2D accelerationAC = new Vector2D(0, accelerationNeeded * 20);
         double lengthAC = cars.get(0).getLength() * 20;
         SimulatorCar attemptingCar = new SimulatorCar(positionAC, velocityAC, accelerationAC, lengthAC);
         simulatorCars.add(attemptingCar);
