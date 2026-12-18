@@ -56,5 +56,9 @@ public class Scenario {
         return timeNeeded;
     }
 
+    public int getTargetLaneNumCars() {
+        return targetLaneNumCars;
+    }
+
 
 }

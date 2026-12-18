@@ -7,6 +7,7 @@ public class SimulatorCar {
     private double length; //measured in meters
     private double width;
 
+
     public SimulatorCar(Vector2D position, Vector2D velocity, Vector2D acceleration, double length) {
         this.position = position;
         this.velocity = velocity;

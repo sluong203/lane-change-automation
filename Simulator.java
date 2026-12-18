@@ -161,10 +161,13 @@ public class Simulator extends PApplet{
             }
 
             noFill();
-            rect(x- 5, y - 20, 275, 75);
+            rect(x- 5, y - 20, 275, 85);
 
             fill(0, 0, 0);
             text("Scenario " + (i + 1) + ": ", x, y);
+
+            y += 20;
+            text("Number of cars in target lane: " + scenarios.get(i).getTargetLaneNumCars(), x, y);
 
             y += 20;
             if(simulationResults.get(i).didLaneChangeOccurred()) {
